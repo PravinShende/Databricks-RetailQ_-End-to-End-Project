@@ -164,18 +164,27 @@ WHERE s.`stage_name` = 'Closed Won'
 GROUP BY c.`customer_name`, c.`customer_type`, c.`billing_state`
 ORDER BY total_revenue DESC
 LIMIT 20;
+
+
+
 🛠️ Technical Details
 Platform: Databricks with Unity Catalog
 SQL Dialect: Spark SQL
 Naming Convention: Three-level identifiers (catalog.schema.table)
 Column Naming: Use backticks for all table and column references
 Data Model: Star schema with dimension and fact tables
+
+
+
 📋 Data Quality Notes
 Calendar dimension covers 2020-2026
 Sales transactions are currently available through May 2026
 Inventory data includes real-time stock updates
 All monetary values are in decimal format for precision
 Foreign key relationships maintained between fact and dimension tables
+
+
+
 🚀 Getting Started
 Access: Ensure you have read access to the retail_q catalog
 Exploration: Start by querying dimension tables to understand available values
@@ -191,6 +200,9 @@ SELECT
 FROM `retail_q`.`retail_gold`.`fact_sales`
 WHERE `stage_name` = 'Closed Won'
   AND YEAR(`transaction_date`) = 2026;
+
+
+  
 📊 Entity Relationship Diagram
 dim_calendar
     ↓ (date)
@@ -199,13 +211,21 @@ fact_sales ← dim_customer (customer_id)
 dim_product
     ↓ (product_id)
 fact_inventory
+
+
+
 🤝 Contributing
 Contributions are welcome! Please follow these guidelines:
 Fork the repository
 Create a feature branch
 Submit a pull request with detailed description
+
+
+
 📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+
 📞 Support
 For questions about data definitions, schema changes, or access issues:
 Contact your data team or Databricks administrator
